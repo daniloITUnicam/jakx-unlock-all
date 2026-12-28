@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "sourceName": "daniloITUnicam-UnlockAll",
-  "lastUpdated": "2026-12-28T00:54:00Z",
+  "lastUpdated": "2026-12-28T01:01:00Z",
   "texturePacks": {},
   "mods": {
     "unlock-all": {
@@ -11,9 +11,12 @@
       "tags": ["gameplay", "offline"],
       "supportedGames": ["jakx"],
       "websiteUrl": "https://github.com/daniloITUnicam/jakx-unlock-all",
-      "perGameConfig": {"jakx": {"displayName": "Unlock All"}},
+      "coverArtUrl": "https://raw.githubusercontent.com/daniloITUnicam/jakx-unlock-all/main/cover.png",
+      "thumbnailArtUrl": "https://raw.githubusercontent.com/daniloITUnicam/jakx-unlock-all/main/icon.png",
+      "perGameConfig": {"jakx": {"displayName": "Unlock All", "releaseDate": "2026-12-28T00:54:00Z"}},
       "versions": [{
         "version": "1.0.0",
+        "supportedGames": ["jakx"],
         "publishedDate": "2026-12-28T00:54:00Z",
         "assets": {
           "windows": "https://github.com/daniloITUnicam/jakx-unlock-all/releases/download/v1.0.0/UnlockAll.zip"

@@ -1,6 +1,7 @@
 """Verify the importable package without a disc."""
 from pathlib import Path
 import re
+import json
 import sys
 import unittest
 import zipfile
@@ -25,6 +26,14 @@ class Package(unittest.TestCase):
             self.assertFalse(name.startswith(("data/iso_data/", "data/out/", "data/decompiler_out/")))
             self.assertFalse(Path(name).is_absolute() or ".." in Path(name).parts)
             self.assertNotIn(Path(name).suffix.lower(), {".iso", ".dgo", ".cgo", ".vag", ".log", ".sav"})
+
+    def test_launcher(self):
+        source = json.loads(Path(__file__).with_name("mods.json").read_text())
+        mod = source["mods"]["unlock-all"]
+        self.assertIn("jakx", mod["supportedGames"])
+        version = mod["versions"][0]
+        self.assertIn("jakx", version["supportedGames"])
+        self.assertTrue(version["assets"]["windows"].endswith("/UnlockAll.zip"))
 
     def test_hooks(self):
         self.assertIn("(('game 'boot 'new-game) (jakx-unlock-all! this))", self.info)
